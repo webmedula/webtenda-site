@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão fidelidade digital com selo pelo celular e Carteira do Google | WebTenda</title>
+<meta name="description" content="Cartão fidelidade digital para café, confeitaria, sorveteria, padaria e salão: o cliente se cadastra pelo QR do balcão, a loja dá o selo lendo o QR do celular e o cartão vai para a Carteira do Google. Avisos de aniversário e de falta 1 selo. R$ 39,90 por mês, 14 dias grátis.">
+<meta property="og:title" content="Cartão fidelidade digital: cadastro pelo QR, selo pelo celular e Carteira do Google">
+<meta property="og:description" content="Adeus cartãozinho de papel. O cliente se cadastra em 10 segundos, você dá o selo pelo celular e o cartão fica na Carteira do Google. R$ 39,90 por mês.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://webtenda.com.br/fidelidade/">
+<meta property="og:image" content="https://webtenda.com.br/assets/og.png">
+<meta name="theme-color" content="#9a3412">
+<link rel="canonical" href="https://webtenda.com.br/fidelidade/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* Tema da página do cartão fidelidade: mesma base do site, terracota de café. */
+  :root{--brand:#9a3412;--brand-d:#7c2d12;--brand-l:#ffedd5;--brand-50:#fff7ed;--bg:#fffcf9;--alt:#fbf1e8;--dark:#1c0f08}
+  .btn:hover{box-shadow:0 8px 20px -8px rgba(154,52,18,.55)}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#fb923c}
+  .phone{box-shadow:0 40px 80px -30px rgba(124,45,18,.55),inset 0 0 0 2px #44403c}
+  .hero h1 em::after{background:#fed7aa}
+  .blob{background:radial-gradient(closest-side,#fed7aa,rgba(254,215,170,0))}
+  .plan-pop li::before{color:#fdba74}
+  .faq details[open]{border-color:#fb923c}
+  .final-in{background:linear-gradient(135deg,#c2410c,#7c2d12)}
+  .final-in p{color:#ffedd5}
+
+  /* Cartão do cliente no celular, em HTML */
+  .lc{height:100%;overflow:hidden;background:#f5f5f4;font-family:var(--sans);font-size:11px;color:var(--ink);padding:30px 10px 10px}
+  .lc-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px -10px rgba(0,0,0,.3)}
+  .lc-top{background:#7c2d12;color:#fff;padding:12px;display:grid;gap:10px}
+  .lc-brand{display:flex;align-items:center;gap:8px}
+  .lc-brand img{width:32px;height:32px;border-radius:9px;background:#fff}
+  .lc-brand strong{display:block;font-family:var(--display);font-size:13px}
+  .lc-brand small{opacity:.85;font-size:9.5px}
+  .lc-stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .lc-stamps span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1.5px dashed rgba(255,255,255,.5);color:rgba(255,255,255,.55)}
+  .lc-stamps span.on{background:#fff;border:0;color:#7c2d12}
+  .lc-msg{text-align:center;font-weight:600;font-size:10.5px}
+  .lc-bottom{padding:12px;text-align:center;display:grid;gap:8px}
+  .lc-qr{width:96px;height:96px;margin:0 auto;background:
+    conic-gradient(from 90deg at 30% 30%,#1c1917 25%,transparent 0) 0 0/16px 16px,
+    linear-gradient(#fff,#fff);border:6px solid #fff;outline:2px solid #1c1917;border-radius:4px}
+  .lc-gw{background:#1f1f1f;color:#fff;border-radius:99px;padding:8px;font-weight:600;font-size:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .gw-ico{display:inline-grid;width:14px;height:11px;border-radius:2px;overflow:hidden;grid-template-rows:repeat(4,1fr)}
+  .gw-ico i:nth-child(1){background:#4285f4}.gw-ico i:nth-child(2){background:#34a853}.gw-ico i:nth-child(3){background:#fbbc04}.gw-ico i:nth-child(4){background:#ea4335}
+
+  /* Passo a passo no balcão */
+  .flow{display:grid;gap:18px}
+  @media (min-width:900px){.flow{grid-template-columns:repeat(3,1fr)}}
+  .flow article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .flow b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-family:var(--display);margin-bottom:12px}
+  .flow h3{font-family:var(--display);font-size:1.2rem;margin-bottom:6px}
+  .flow p{color:var(--mute)}
+
+  /* Carteira do Google */
+  .gw{display:grid;gap:40px;align-items:center}
+  @media (min-width:900px){.gw{grid-template-columns:1fr 1fr}}
+  .gw-pass{max-width:340px;width:100%;justify-self:center;border-radius:22px;background:#7c2d12;color:#fff;padding:20px;box-shadow:0 30px 60px -25px rgba(124,45,18,.6)}
+  .gw-pass header{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .gw-pass header img{width:38px;height:38px;border-radius:50%;background:#fff}
+  .gw-pass header small{display:block;opacity:.8;font-size:.75rem}
+  .gw-pass dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .gw-pass dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+  .gw-pass dd{font-family:var(--display);font-size:1.3rem}
+  .gw-pass .qr{background:#fff;border-radius:14px;padding:14px;display:grid;place-items:center;color:var(--ink);font-size:.75rem;gap:6px}
+  .gw-pass .qr i{width:110px;height:110px;background:conic-gradient(from 90deg at 30% 30%,#1c1917 25%,transparent 0) 0 0/18px 18px}
+  .gw-note{margin-top:14px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:.85rem;box-shadow:var(--shadow)}
+
+  /* Papel x digital */
+  .vs{display:grid;gap:18px}
+  @media (min-width:800px){.vs{grid-template-columns:1fr 1fr}}
+  .vs article{border-radius:18px;padding:24px;border:1px solid var(--line);background:#fff}
+  .vs article.good{border-color:#fdba74;background:var(--brand-50)}
+  .vs h3{font-family:var(--display);font-size:1.2rem;margin-bottom:10px}
+  .vs li{padding:6px 0 6px 26px;position:relative}
+  .vs .bad li::before{content:"✕";position:absolute;left:0;color:#dc2626;font-weight:700}
+  .vs .good li::before{content:"✓";position:absolute;left:0;color:#16a34a;font-weight:700}
+
+  /* WhatsApp */
+  .wa{display:grid;gap:40px;align-items:center}
+  @media (min-width:900px){.wa{grid-template-columns:1fr 1fr}}
+  .wa-chat{background:#efeae2;border-radius:var(--r);padding:22px;box-shadow:var(--shadow);max-width:440px;justify-self:center;width:100%}
+  .wa-top{display:flex;align-items:center;gap:10px;margin:-22px -22px 18px;padding:14px 18px;background:#075e54;color:#fff;border-radius:var(--r) var(--r) 0 0}
+  .wa-top img{width:34px;height:34px;border-radius:50%;background:#fff}
+  .wa-top small{display:block;opacity:.8;font-size:.75rem}
+  .wa-msg{background:#d9fdd3;border-radius:12px 0 12px 12px;padding:12px 14px;font-size:.88rem;line-height:1.5;margin-left:auto;max-width:92%;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08);margin-bottom:10px}
+  .wa-msg time{display:block;text-align:right;font-size:.7rem;color:#667781;margin-top:4px}
+  .plans-1{grid-template-columns:minmax(0,440px);justify-content:center}
+</style>
+</head>
+<body>
+<header class="nav" id="topo">
+  <div class="wrap nav-in">
+    <a href="../" class="logo" aria-label="WebTenda, início">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ea580c"/><path d="M14 18h36l3 9H11z" fill="#fff"/><path d="M11 27a5.25 5.25 0 0 0 10.5 0a5.25 5.25 0 0 0 10.5 0a5.25 5.25 0 0 0 10.5 0a5.25 5.25 0 0 0 10.5 0z" fill="#fff"/><path d="M23.25 18 21.5 27M40.75 18l1.75 9M32 18v9" stroke="#ea580c" stroke-width="2"/><path d="M15 34v12a3 3 0 0 0 3 3h28a3 3 0 0 0 3-3V34" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="27" y="38" width="10" height="11" rx="2" fill="#fff"/></svg>
+      <span>Web<b>Tenda</b></span>
+    </a>
+    <button class="nav-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <div class="nav-menu" id="menu">
+      <nav class="nav-links" aria-label="Menu principal">
+        <div class="nav-drop">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="solucoes">Soluções <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
+          <div class="nav-panel" id="solucoes">
+          <a href="../delivery/" class="sol sol-delivery"><span class="sol-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M9 17h6M17 15V9h-3M3 13V7h8v6M14 9l3 6M3 13h8"/></svg></span><span><strong>Delivery</strong><small>Cardápio no seu link, sem comissão por pedido</small></span></a>
+          <a href="../mesa/" class="sol sol-mesa"><span class="sol-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></span><span><strong>Pedido na mesa</strong><small>O cliente pede pelo QR code, sem esperar o garçom</small></span></a>
+          <a href="../encomendas/" class="sol sol-encomendas"><span class="sol-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5 20v-7h14v7M5 16c2 1 3-1 4.7 0s3 1 4.6 0s3-1 4.7 0M12 13V9M12 6.5c-.8-1 0-2.5 0-2.5s.8 1.5 0 2.5z"/></svg></span><span><strong>Encomendas</strong><small>Bolos, doces e marmitas com dia marcado e sinal</small></span></a>
+          <a href="../barbearia/" class="sol sol-barbearia"><span class="sol-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 17M8 16.5 20 7"/></svg></span><span><strong>Barbearias e salões</strong><small>Agenda online com lembrete e menos furos</small></span></a>
+          <a href="../loja/" class="sol sol-loja"><span class="sol-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 6.5 5.5 10 7 9.3V20h10V9.3l1.5.7L20 6.5 16 4c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z"/></svg></span><span><strong>Lojas de roupa</strong><small>Catálogo com o pedido chegando no WhatsApp</small></span></a>
+          <a href="../fidelidade/" class="sol sol-fidelidade" aria-current="page"><span class="sol-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 12h0M10.5 12h0M14 12h0"/><path d="m17.5 10.2.6 1.2 1.3.2-1 .9.3 1.3-1.2-.7-1.2.7.3-1.3-1-.9 1.3-.2z"/></svg></span><span><strong>Cartão fidelidade</strong><small>Selo pelo celular e cartão na Carteira do Google</small></span></a>
+          </div>
+        </div>
+        <a href="#demo">Ver demo</a>
+        <a href="#planos">Planos</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="https://app.webtenda.com.br/entrar" class="nav-login">Entrar</a>
+        <a href="https://app.webtenda.com.br/cadastro?tipo=fidelidade" class="btn">Criar meu cartão</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow reveal">Para café, confeitaria, sorveteria, padaria, salão e todo comércio de balcão</p>
+      <h1 class="reveal">O cartão fidelidade que <em>não fica esquecido</em> na carteira.</h1>
+      <p class="lead reveal">O cliente aponta a câmera para o QR do balcão, coloca nome e WhatsApp e já sai com o cartão no celular, inclusive na Carteira do Google. A cada compra, você lê o QR dele com o seu celular e o selo cai na hora. Sem papel, sem carimbo, sem app para baixar.</p>
+      <div class="hero-actions reveal">
+        <a href="https://app.webtenda.com.br/cadastro?tipo=fidelidade" class="btn btn-lg">Testar grátis por 14 dias</a>
+        <a href="#demo" class="btn btn-ghost btn-lg">Ver o cartão demo</a>
+      </div>
+      <ul class="hero-proof reveal">
+        <li>R$ 39,90 por mês</li>
+        <li>Clientes e selos ilimitados</li>
+        <li>Cancele quando quiser</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="lc">
+            <div class="lc-card">
+              <div class="lc-top">
+                <div class="lc-brand"><img src="../assets/demo/doce-grao-cafe.svg" alt=""><div><strong>Doce Grão Café</strong><small>Cartão fidelidade · Joana</small></div></div>
+                <div class="lc-stamps"><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span>★</span><span>🎁</span></div>
+                <p class="lc-msg">Faltam 2 selos para ganhar 1 café coado + pão de queijo</p>
+              </div>
+              <div class="lc-bottom">
+                <small>Mostre no caixa a cada compra</small>
+                <div class="lc-qr"></div>
+                <div class="lc-gw"><span class="gw-ico"><i></i><i></i><i></i><i></i></span>Adicionar à Carteira do Google</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="toast t1">
+        <span class="toast-ico">☕</span>
+        <div><strong>Selo dado para Joana</strong><small>8 de 10 · lido pelo QR</small></div>
+      </div>
+      <div class="toast t2">
+        <span class="toast-ico ok">🎂</span>
+        <div><strong>3 aniversariantes na semana</strong><small>Mande os parabéns com um toque</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-label="Tipos de negócio atendidos">
+    <div class="ticker-track">
+      <span>Cafeterias</span><span>Confeitarias</span><span>Sorveterias</span><span>Padarias</span><span>Açaí</span><span>Lava-jato</span><span>Salões</span><span>Barbearias</span><span>Pet shop</span><span>Hamburguerias</span><span>Lojas de bairro</span><span>Food trucks</span><span aria-hidden="true">Cafeterias</span><span aria-hidden="true">Confeitarias</span><span aria-hidden="true">Sorveterias</span><span aria-hidden="true">Padarias</span><span aria-hidden="true">Açaí</span><span aria-hidden="true">Lava-jato</span><span aria-hidden="true">Salões</span><span aria-hidden="true">Barbearias</span><span aria-hidden="true">Pet shop</span><span aria-hidden="true">Hamburguerias</span><span aria-hidden="true">Lojas de bairro</span><span aria-hidden="true">Food trucks</span>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="sec" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Como funciona no balcão</p>
+      <h2>Três passos, e nenhum precisa de explicação</h2>
+    </div>
+    <div class="flow">
+      <article class="reveal"><b class="n">1</b><h3>O cliente lê o QR do balcão</h3><p>Imprima o cartaz pronto com a sua marca. O cliente aponta a câmera, coloca nome, WhatsApp e aniversário e o cartão aparece no celular dele. Leva 10 segundos e não tem senha.</p></article>
+      <article class="reveal"><b class="n">2</b><h3>Você dá o selo pelo celular</h3><p>Na hora de pagar, ele mostra o cartão. Você lê o QR com a câmera do celular da loja e toca em "Dar 1 selo". Sem celular do cliente? Busque pelo telefone.</p></article>
+      <article class="reveal"><b class="n">3</b><h3>O prêmio sai sozinho</h3><p>Completou o cartão, aparece "Entregar o prêmio". Você entrega o café, o cookie ou o desconto, toca no botão e o cartão começa de novo.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CARTEIRA DO GOOGLE -->
+<section class="sec sec-alt" id="carteira">
+  <div class="wrap gw">
+    <div class="reveal">
+      <p class="eyebrow">Carteira do Google</p>
+      <h2>O cartão mora no celular, junto do cartão do banco.</h2>
+      <p class="lead" style="margin-top:16px">Com um toque, o cliente salva o cartão na Carteira do Google do Android. A cada selo, o cartão se atualiza sozinho. Quando falta 1 selo ou o cartão completa, o celular dele avisa.</p>
+      <ul class="checks" style="margin-top:22px">
+        <li>Com o seu logo, o seu nome e a sua cor</li>
+        <li>QR no próprio cartão: é só abrir a carteira no caixa</li>
+        <li>No iPhone, o cartão vira um app com o seu ícone na tela inicial</li>
+        <li>Sem custo extra para você nem para o cliente</li>
+      </ul>
+    </div>
+    <div class="reveal" aria-label="Exemplo do cartão na Carteira do Google">
+      <div class="gw-pass">
+        <header><img src="../assets/demo/doce-grao-cafe.svg" alt=""><div><strong>Doce Grão Café</strong><small>Joana Teste</small></div></header>
+        <dl><div><dt>Selos</dt><dd>9 de 10</dd></div><div><dt>A cada 10 selos</dt><dd style="font-size:.95rem">1 café coado + pão de queijo</dd></div></dl>
+        <div class="qr"><i></i>Mostre no caixa para ganhar o selo</div>
+      </div>
+      <div class="gw-note" style="max-width:340px;margin-left:auto;margin-right:auto"><span class="gw-ico"><i></i><i></i><i></i><i></i></span><span><strong>Falta só 1 selo</strong><br><small>Na próxima compra você ganha 1 café coado + pão de queijo.</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVISOS -->
+<section class="sec" id="avisos">
+  <div class="wrap wa">
+    <div class="wa-chat reveal" aria-label="Exemplo de avisos no WhatsApp">
+      <div class="wa-top"><img src="../assets/demo/doce-grao-cafe.svg" alt=""><div><strong>Doce Grão Café</strong><small>online</small></div></div>
+      <div class="wa-msg">Feliz aniversário, Ana! 🎂 Toda a equipe da <b>Doce Grão Café</b> deseja um dia incrível. Passa aqui para comemorar com a gente!<time>09:12 ✓✓</time></div>
+      <div class="wa-msg">Oi, Fernanda! Falta só <b>1 selo</b> no seu cartão fidelidade da Doce Grão Café para ganhar 1 café coado + pão de queijo. Te esperamos!<time>09:13 ✓✓</time></div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Avisos que trazem o cliente de volta</p>
+      <h2>Aniversário, "falta 1 selo" e prêmio esperando.</h2>
+      <p class="lead" style="margin-top:16px">Todo dia o painel separa quem faz aniversário na semana, quem está a um selo do prêmio e quem completou o cartão e ainda não voltou. Um toque abre o WhatsApp da loja com a mensagem pronta.</p>
+      <ul class="checks" style="margin-top:22px">
+        <li>Sai do número da loja, que o cliente já conhece</li>
+        <li>Só para quem aceitou receber mensagens</li>
+        <li>Promoções para todos os clientes, ou só para quem sumiu</li>
+        <li>Lista de clientes com telefone, visitas e último selo, que dá para baixar</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PAPEL X DIGITAL -->
+<section class="sec sec-alt" id="papel">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Por que trocar o papel</p>
+      <h2>O cartãozinho de papel não volta para a loja</h2>
+    </div>
+    <div class="vs">
+      <article class="bad reveal"><h3>Cartão de papel</h3><ul><li>Fica esquecido em casa ou some na lavagem</li><li>Carimbo dá para copiar</li><li>Você não sabe quem é o cliente</li><li>Nenhum jeito de chamar ele de volta</li></ul></article>
+      <article class="good reveal"><h3>Cartão WebTenda</h3><ul><li>Sempre no celular e na Carteira do Google</li><li>Só a loja dá o selo, com histórico de quem deu e quando</li><li>Nome, WhatsApp e aniversário de cada cliente</li><li>Avisos e promoções pelo WhatsApp com um toque</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="sec" id="demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Veja funcionando</p>
+      <h2>Pegue um cartão de teste no nosso café demo</h2>
+      <p>Abra no celular e crie um cartão com qualquer nome. Depois entre no painel do café, ache o seu cartão pelo telefone e dê os selos você mesmo.</p>
+    </div>
+    <div class="demos" style="grid-template-columns:minmax(0,520px);justify-content:center">
+      <a class="demo reveal" href="https://app.webtenda.com.br/loja/doce-grao-cafe" target="_blank" rel="noopener">
+        <div class="demo-top" style="--c:#7c2d12;--img:linear-gradient(135deg,#c2410c,#451a03)"><img src="../assets/demo/doce-grao-cafe.svg" alt="" width="84" height="84"></div>
+        <div class="demo-body">
+          <small>Cartão fidelidade</small>
+          <h3>Doce Grão Café</h3>
+          <p>Café especial, pão de queijo e doces da casa. A cada compra, um selo no cartão.</p>
+          <ul><li>10 selos = 1 café + pão de queijo</li><li>Avisos de aniversário</li></ul>
+          <span class="demo-go">Pegar meu cartão <b>→</b></span>
+        </div>
+      </a>
+    </div>
+    <div class="demo-panel reveal">
+      <div>
+        <h3>Agora veja o painel do café</h3>
+        <p>Dar selo pelo QR ou pelo telefone, entregar prêmio, avisos do dia, clientes e o cartaz para imprimir.</p>
+      </div>
+      <dl>
+        <div><dt>E-mail</dt><dd><code>fidelidade@demo.webtenda.com.br</code></dd></div>
+        <div><dt>Senha</dt><dd><code>demo1234</code></dd></div>
+      </dl>
+      <a href="https://app.webtenda.com.br/entrar" target="_blank" rel="noopener" class="btn">Entrar no painel demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section class="sec sec-alt" id="recursos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Recursos</p>
+      <h2>Tudo o que um programa de fidelidade precisa</h2>
+    </div>
+    <div class="features">
+      <article class="feat reveal"><span class="feat-ico">🎁</span><h3>Prêmio do seu jeito</h3><p>Um produto grátis ("1 café coado", "1 casquinha") ou desconto. Você escolhe quantos selos valem o prêmio.</p></article>
+      <article class="feat reveal"><span class="feat-ico">📷</span><h3>Selo pela câmera</h3><p>Não precisa de leitor nem maquininha: a câmera do celular da loja lê o QR do cliente e abre o cartão dele.</p></article>
+      <article class="feat reveal"><span class="feat-ico">🛡️</span><h3>Sem fraude de carimbo</h3><p>Só quem entra no painel dá selo. Cada selo fica registrado com quem deu e a hora, e dá para desfazer um engano.</p></article>
+      <article class="feat reveal"><span class="feat-ico">🖨️</span><h3>Cartaz pronto para o balcão</h3><p>Com o seu logo, o QR e a regra do prêmio. É só imprimir e colocar no caixa.</p></article>
+      <article class="feat reveal"><span class="feat-ico">👥</span><h3>Equipe toda dando selo</h3><p>Qualquer celular entrado no painel da loja dá selo. O caixa, o atendente ou você.</p></article>
+      <article class="feat reveal"><span class="feat-ico">🔁</span><h3>Trocou de celular?</h3><p>O cliente abre o mesmo cartão com um PIN ou com um código que a loja manda no WhatsApp. Nenhum selo se perde.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="sec" id="planos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Plano</p>
+      <h2>Um preço só, sem limite de clientes.</h2>
+      <p>Comece com 14 dias grátis, sem cartão de crédito.</p>
+    </div>
+    <div class="plans plans-1">
+      <article class="plan plan-pop reveal">
+        <span class="badge">Cartão fidelidade</span>
+        <h3>Fidelidade</h3>
+        <p class="plan-desc">Para quem quer só o cartão fidelidade, sem cardápio.</p>
+        <p class="price"><span>R$</span>39<small>,90</small><em>/mês</em></p>
+        <ul>
+          <li><strong>Clientes e selos ilimitados</strong></li>
+          <li>Cadastro do cliente pelo QR do balcão</li>
+          <li>Selo pelo celular da loja, com histórico</li>
+          <li>Cartão na Carteira do Google e app no celular</li>
+          <li>Avisos de aniversário e de falta 1 selo</li>
+          <li>Promoções pelo WhatsApp e lista de clientes</li>
+        </ul>
+        <a href="https://app.webtenda.com.br/cadastro?tipo=fidelidade" class="btn btn-block">Começar grátis</a>
+      </article>
+    </div>
+    <p class="reveal" style="text-align:center;margin-top:22px;color:var(--mute)">Também vende pelo cardápio digital, por delivery ou tem agenda? O cartão fidelidade com selo no balcão já vem nos <a href="../#planos" style="text-decoration:underline">planos completos da WebTenda</a>.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec-alt" id="duvidas">
+  <div class="wrap faq-in">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Dúvidas</p>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>O cliente precisa baixar aplicativo?</summary><p>Não. O cartão abre no navegador, pelo QR do balcão. No Android, ele pode salvar na Carteira do Google. No iPhone, pode colocar o ícone da loja na tela inicial.</p></details>
+      <details class="reveal"><summary>Preciso de leitor de código ou de algum aparelho?</summary><p>Não. Qualquer celular com câmera entrado no painel da loja lê o QR do cliente. Também dá para achar o cliente pelo telefone, no celular ou no computador.</p></details>
+      <details class="reveal"><summary>E se o cliente estiver sem celular ou sem internet?</summary><p>Busque pelo telefone dele no painel e dê o selo do mesmo jeito. Você também pode cadastrar o cliente no balcão e já dar o primeiro selo.</p></details>
+      <details class="reveal"><summary>Os avisos de aniversário saem sozinhos?</summary><p>Saem do WhatsApp da própria loja: o painel mostra a lista do dia e, com um toque, abre a conversa com a mensagem pronta. Assim o cliente recebe do número que já conhece, sem custo extra. Quem salvou na Carteira do Google também recebe o aviso de "falta 1 selo" no próprio celular.</p></details>
+      <details class="reveal"><summary>Alguém consegue ganhar selo sem comprar?</summary><p>Não. Só quem está entrado no painel da loja dá selo. Cada lançamento fica no histórico com quem deu e a hora, e o painel avisa se o mesmo cliente ganhou selo há poucos minutos.</p></details>
+      <details class="reveal"><summary>Posso mudar o prêmio depois?</summary><p>Pode, quando quiser. O cartão de quem já tem selos continua valendo, e a Carteira do Google se atualiza junto.</p></details>
+      <details class="reveal"><summary>Preciso de cartão de crédito para testar?</summary><p>Não. Você usa por 14 dias sem pagar nada e só escolhe a forma de pagamento (Pix, boleto ou cartão) se decidir continuar.</p></details>
+      <details class="reveal"><summary>Também quero cardápio digital ou agenda. Posso?</summary><p>Pode. A WebTenda atende delivery, pedido na mesa, encomendas, lojas de roupa e barbearias, e todos os planos completos já incluem o cartão fidelidade. <a href="../" style="text-decoration:underline">Veja todos os ramos</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="wrap final-in reveal">
+    <h2>Cliente que volta é cliente que vale.</h2>
+    <p>Crie o seu cartão fidelidade agora e imprima o cartaz do balcão ainda hoje.</p>
+    <a href="https://app.webtenda.com.br/cadastro?tipo=fidelidade" class="btn btn-light btn-lg">Testar grátis por 14 dias</a>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="#topo" class="logo logo-sm"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ea580c"/><path d="M14 18h36l3 9H11z" fill="#fff"/><path d="M11 27a5.25 5.25 0 0 0 10.5 0a5.25 5.25 0 0 0 10.5 0a5.25 5.25 0 0 0 10.5 0a5.25 5.25 0 0 0 10.5 0z" fill="#fff"/><path d="M23.25 18 21.5 27M40.75 18l1.75 9M32 18v9" stroke="#ea580c" stroke-width="2"/><path d="M15 34v12a3 3 0 0 0 3 3h28a3 3 0 0 0 3-3V34" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="27" y="38" width="10" height="11" rx="2" fill="#fff"/></svg><span>Web<b>Tenda</b></span></a>
+    <nav aria-label="Rodapé">
+      <a href="#planos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="../">Outros ramos</a>
+      <a href="https://app.webtenda.com.br/entrar">Entrar</a>
+      <a href="https://app.webtenda.com.br/cadastro?tipo=fidelidade">Criar meu cartão</a>
+      <a href="../parceiros/">Seja parceiro</a>
+      <a href="../privacidade/">Política de privacidade</a>
+      <a href="../termos/">Termos de uso</a>
+    </nav>
+    <p>© <span id="ano">2026</span> WebTenda. Cartão fidelidade digital.</p>
+  </div>
+</footer>
+
+<a href="https://app.webtenda.com.br/cadastro?tipo=fidelidade" class="sticky-cta">Testar grátis por 14 dias</a>
+
+<script src="../main.js" defer></script>
+</body>
+</html>
+
