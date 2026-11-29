@@ -52,7 +52,7 @@ h3{font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
 @media (hover:hover) and (min-width:961px){.nav-drop:hover .nav-panel{opacity:1;visibility:visible;transform:translate(-50%,0)}.nav-drop:hover .nav-drop-btn svg{transform:rotate(180deg)}}
 .sol{--c:#ea580c;--cl:#fff1e6;display:flex;align-items:center;gap:13px;padding:10px 12px;border-radius:12px;color:var(--ink);transition:background .15s}
 .sol:hover,.sol[aria-current]{background:var(--alt)}
-.sol-mesa{--c:#047857;--cl:#d1fae5}.sol-encomendas{--c:#92400e;--cl:#fef3c7}.sol-barbearia{--c:#1e3a8a;--cl:#dbeafe}.sol-loja{--c:#9d174d;--cl:#fce7f3}
+.sol-mesa{--c:#047857;--cl:#d1fae5}.sol-encomendas{--c:#92400e;--cl:#fef3c7}.sol-barbearia{--c:#1e3a8a;--cl:#dbeafe}.sol-loja{--c:#9d174d;--cl:#fce7f3}.sol-fidelidade{--c:#9a3412;--cl:#ffedd5}
 .sol-ico{flex:none;width:40px;height:40px;border-radius:11px;background:var(--cl);color:var(--c);display:grid;place-items:center}
 .sol-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sol strong{display:block;font-weight:600;font-size:.95rem;line-height:1.3}
