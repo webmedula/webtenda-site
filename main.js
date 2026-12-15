@@ -4,6 +4,10 @@ document.documentElement.classList.add("js");
 // Vazio = o botão não aparece.
 const WHATSAPP = "5562985119413";
 
+// Google Analytics 4: coloque o código da propriedade (ex.: "G-ABC123XYZ").
+// Vazio = nada é carregado nem contado.
+const GA_ID = "G-ZZMJPCBDSJ";
+
 // Revela seções ao rolar
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
@@ -148,4 +152,43 @@ if (WHATSAPP) {
   a.innerHTML = '<span class="wa-tip">Dúvidas? Fale com a gente</span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-2.2c1.8 1 3.9 1.6 6 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.2 16 5.2s10.6 4.6 10.6 10.4S21.8 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>';
   document.body.appendChild(a);
   setTimeout(() => a.classList.add("tip-off"), 6000);
+}
+
+// Contador de visitas (Google Analytics 4), sem sinais de publicidade.
+// Além das visitas, conta os cliques que importam para a venda:
+// teste_gratis (botões de cadastro), whatsapp, ver_demo (lojas demo) e entrar.
+if (GA_ID) {
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(tag);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest && ev.target.closest("a[href]");
+    if (!a) return;
+    let url;
+    try { url = new URL(a.href, location.href); } catch (e) { return; }
+    const host = url.hostname;
+    const texto = (a.textContent || a.getAttribute("aria-label") || "").trim().slice(0, 80);
+    let nome = "";
+    const extra = {};
+    if (host === "app.webtenda.com.br" && url.pathname.startsWith("/cadastro")) {
+      nome = "teste_gratis";
+      extra.tipo = url.searchParams.get("tipo") || "geral";
+    } else if (host === "app.webtenda.com.br" && url.pathname.startsWith("/loja/")) {
+      nome = "ver_demo";
+      extra.demo = url.pathname.split("/")[2] || "";
+    } else if (host === "app.webtenda.com.br" && url.pathname.startsWith("/entrar")) {
+      nome = "entrar";
+    } else if (host === "wa.me" || host.endsWith("whatsapp.com")) {
+      nome = "whatsapp";
+      extra.botao = a.classList.contains("wa-float") ? "flutuante" : a.dataset.wa ? "loja_pronta" : "outro";
+    }
+    if (!nome) return;
+    gtag("event", nome, { pagina: location.pathname, texto, transport_type: "beacon", ...extra });
+  });
 }
