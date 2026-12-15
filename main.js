@@ -6,7 +6,7 @@ const WHATSAPP = "5562985119413";
 
 // Google Analytics 4: coloque o código da propriedade (ex.: "G-ABC123XYZ").
 // Vazio = nada é carregado nem contado.
-const GA_ID = "";
+const GA_ID = "G-ZZMJPCBDSJ";
 
 // Revela seções ao rolar
 const io = new IntersectionObserver((entries) => {
